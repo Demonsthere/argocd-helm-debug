@@ -1,0 +1,6 @@
+dependencies:
+- name: sample
+  repository: file://../sample
+  version: 0.1.0
+digest: sha256:4941e089f79db7470c5d5b9138aa3dae3a0cd5e26b14529a89142590ebc3df60
+generated: "2026-02-20T11:31:18.858458+01:00"
