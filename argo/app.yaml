@@ -16,6 +16,8 @@ spec:
   source:
     helm:
       valuesObject:
+        podLabels:
+          foo: bar
     path: helm/consumer
     repoURL: https://github.com/Demonsthere/argocd-helm-debug
     targetRevision: master
