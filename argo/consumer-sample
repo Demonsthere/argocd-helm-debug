@@ -1,0 +1,40 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+    notifications.argoproj.io/subscribe.on-deployed.github: ""
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+  name: test-consumer-sample
+spec:
+  destination:
+    namespace: default
+    server: https://kubernetes.default.svc
+  project: default
+  revisionHistoryLimit: 1
+  source:
+    helm:
+      valuesObject:
+          nginx:
+            podLabels:
+              foo: bar
+    path: helm/consumer-local
+    repoURL: https://github.com/Demonsthere/argocd-helm-debug
+    targetRevision: master
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    retry:
+      backoff:
+        duration: 5s
+        factor: 2
+        maxDuration: 3m
+      limit: 10
+    syncOptions:
+      - Validate=false
+      - CreateNamespace=false
+      - Replace=false
+      - RespectIgnoreDifferences=true
+      - ServerSideApply=true

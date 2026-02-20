@@ -6,7 +6,7 @@ metadata:
     notifications.argoproj.io/subscribe.on-deployed.github: ""
   finalizers:
     - resources-finalizer.argocd.argoproj.io
-  name: test-app
+  name: test-consumer
 spec:
   destination:
     namespace: default
@@ -16,8 +16,9 @@ spec:
   source:
     helm:
       valuesObject:
-        podLabels:
-          foo: bar
+          deployment:
+            labels:
+              anotherExtraLabel: "true"
     path: helm/consumer
     repoURL: https://github.com/Demonsthere/argocd-helm-debug
     targetRevision: master
