@@ -1,2 +1,6 @@
-nginx:
-  replicaCount: 3
+traefik:
+  ingressClass:
+    enabled: false
+  deployment:
+    labels:
+      extraLabel: "true"

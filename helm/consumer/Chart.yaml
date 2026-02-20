@@ -23,7 +23,7 @@ version: 0.1.0
 # It is recommended to use it with quotes.
 appVersion: "v0.0.0-latest"
 dependencies:
-  - name: sample
+  - name: middleware
     version: "0.1.0"
-    alias: nginx
-    repository: "file://../sample"
+    alias: traefik
+    repository: "file://../middleware"

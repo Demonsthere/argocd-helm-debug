@@ -1,0 +1,7 @@
+myDep:
+  commonLabels:
+    foo: "bar"
+    com.test.label: "example"
+  deployment:
+    replicas: 2
+
